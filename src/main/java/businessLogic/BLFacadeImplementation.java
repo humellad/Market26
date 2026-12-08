@@ -8,6 +8,7 @@ import javax.jws.WebService;
 
 import dataAccess.DataAccess;
 import domain.Sale;
+import domain.Seller;
 import exceptions.FileNotUploadedException;
 import exceptions.MustBeLaterThanTodayException;
 import exceptions.ParamNullException;
@@ -108,6 +109,20 @@ public class BLFacadeImplementation  implements BLFacade {
         return null;
     }
 
-    
+    @WebMethod
+	public Seller getSellerByEmail(String email) {
+		dbManager.open();
+		Seller seller = dbManager.getSellerByEmail(email);
+		dbManager.close();
+		return seller;
+	}
+
+	@WebMethod
+	public boolean registerSeller(String email, String name, String password) {
+		dbManager.open();
+		boolean created = dbManager.registerSeller(email, name, password);
+		dbManager.close();
+		return created;
+	}
 }
 
